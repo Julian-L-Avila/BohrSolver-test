@@ -2,15 +2,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 from . import calculations
 
-def plot_bohr_atom(atom, n: int, mode: str = 'scaled'):
+def plot_bohr_atom(atom, n: int, mode: str = 'scaled', ax=None):
     """
-    Plots a schematic Bohr-type atom with a nucleus and electron orbits.
+    Plots a schematic Bohr-type atom on a given matplotlib axes.
 
     Args:
         atom: An instance of the BohrAtom class.
         n (int): The principal quantum number of the outermost electron.
-        mode (str): The plotting mode. Can be 'scaled' for physically
-                    accurate radii or 'schematic' for evenly spaced orbits.
+        mode (str): Plotting mode ('scaled' or 'schematic').
+        ax: A matplotlib axes object to plot on. If None, a new plot is
+            created and shown.
     """
     if not (isinstance(n, int) and n > 0):
         raise ValueError("The quantum number n must be a positive integer.")
@@ -18,7 +19,11 @@ def plot_bohr_atom(atom, n: int, mode: str = 'scaled'):
         raise ValueError("Mode must be either 'scaled' or 'schematic'.")
 
     Z = atom.Z
-    fig, ax = plt.subplots(figsize=(8, 8))
+    show_plot = ax is None
+    if show_plot:
+        fig, ax = plt.subplots(figsize=(8, 8))
+
+    ax.clear() # Clear previous plots on the axes
 
     # --- Draw Nucleus ---
     proton_locations = np.linspace(0, 2 * np.pi, Z, endpoint=False)
@@ -61,12 +66,16 @@ def plot_bohr_atom(atom, n: int, mode: str = 'scaled'):
     ax.set_ylabel("y (meters)")
     ax.set_title(title)
     ax.grid(True, linestyle=':')
-    plt.show()
+    if show_plot:
+        plt.show()
 
-def plot_energy_transition(atom, n_initial: int, n_final: int):
+def plot_energy_transition(atom, n_initial: int, n_final: int, ax=None):
+    show_plot = ax is None
+    if show_plot:
+        fig, ax = plt.subplots(figsize=(5, 7))
+    ax.clear()
     n_max = max(n_initial, n_final, 5)
     levels = [calculations.calculate_energy_level(atom, n, unit='eV') for n in range(1, n_max + 1)]
-    fig, ax = plt.subplots(figsize=(5, 7))
     for n, energy_ev in enumerate(levels, start=1):
         ax.hlines(energy_ev, xmin=0, xmax=1, color='b', alpha=0.7)
         ax.text(1.05, energy_ev, f"n={n}", va='center', ha='left')
@@ -82,4 +91,5 @@ def plot_energy_transition(atom, n_initial: int, n_final: int):
     ax.set_xticks([])
     ax.set_ylabel('Energy (eV)')
     ax.set_title(f'Electronic Transition (Z={atom.Z})')
-    plt.show()
+    if show_plot:
+        plt.show()
