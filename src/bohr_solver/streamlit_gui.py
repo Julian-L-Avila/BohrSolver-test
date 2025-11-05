@@ -28,8 +28,8 @@ def main():
 
         # Controls for the energy transition plot
         st.header("Energy Transition")
-        n_initial = st.number_input("Initial n", min_value=1, value=2, step=1)
-        n_final = st.number_input("Final n", min_value=1, value=1, step=1)
+        n_initial = int(st.number_input("Initial n", min_value=1, value=2, step=1))
+        n_final = int(st.number_input("Final n", min_value=1, value=1, step=1))
 
     # --- Main Content Area ---
     st.header(f"Visualizing a {atom_instance.name} Atom (Z={z_number})")
@@ -60,7 +60,7 @@ def main():
 
         # Energy Level Calculation
         st.markdown("#### Calculate Energy Level")
-        n_energy = st.number_input("Quantum Number (n) for Energy", min_value=1, value=1, step=1, key="n_energy")
+        n_energy = int(st.number_input("Quantum Number (n) for Energy", min_value=1, value=1, step=1, key="n_energy"))
         if st.button("Calculate Energy"):
             try:
                 energy_ev = atom_instance.calculate_energy_level(n_energy, 'eV')
@@ -73,7 +73,7 @@ def main():
 
         # Orbit Radius Calculation
         st.markdown("#### Calculate Orbit Radius")
-        n_radius = st.number_input("Quantum Number (n) for Radius", min_value=1, value=1, step=1, key="n_radius")
+        n_radius = int(st.number_input("Quantum Number (n) for Radius", min_value=1, value=1, step=1, key="n_radius"))
         if st.button("Calculate Radius"):
             try:
                 radius = atom_instance.calculate_orbit_radius(n_radius)
@@ -87,9 +87,9 @@ def main():
         st.markdown("#### Calculate Transition Properties")
         col1, col2 = st.columns(2)
         with col1:
-            n_initial_calc = st.number_input("Initial n", min_value=1, value=2, step=1, key="n_initial_calc")
+            n_initial_calc = int(st.number_input("Initial n", min_value=1, value=2, step=1, key="n_initial_calc"))
         with col2:
-            n_final_calc = st.number_input("Final n", min_value=1, value=1, step=1, key="n_final_calc")
+            n_final_calc = int(st.number_input("Final n", min_value=1, value=1, step=1, key="n_final_calc"))
 
         if st.button("Calculate Transition"):
             try:
